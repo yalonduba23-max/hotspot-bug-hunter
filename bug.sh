@@ -20,7 +20,8 @@ echo "--------------------------------------------------------"
 # --- PHASE 1: PORTAL DETECTION ---
 echo -e "${B}[*] Phase 1: Detecting Captive Portal...${NC}"
 # Get local IP
-LOCAL_IP=$(ip addr | grep 'state UP' -A2 | grep 'inet ' | awk '{print $2}' | cut -f1 -d'/' | head -n 1)
+LOCAL_IP=$(python3 -c "import socket; s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect(('8.8.8.8', 80)); print(s.getsockname()[0]); s.close()")
+
 if [ -z "$LOCAL_IP" ]; then echo -e "${R}[!] No WiFi connection detected.${NC}"; exit 1; fi
 
 # Trigger redirect to find domain
